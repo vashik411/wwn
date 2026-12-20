@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root{font-family:'DM Sans',sans-serif;color:#23332c;background:#f7f8f3;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--forest:#173b2c;--forest-deep:#102b20;--moss:#607654;--gold:#c99d58;--paper:#f7f8f3;--ink:#23332c;--muted:#68746d;--line:#dfe5dc}

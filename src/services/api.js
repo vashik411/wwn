@@ -1,3 +1,5 @@
+import { business } from '../data/business.js'
+
 const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
 export async function api(path, options = {}) {
@@ -24,7 +26,7 @@ export async function api(path, options = {}) {
 }
 
 export const companyPlaceholder = {
-  legal_name: 'Your Company Name', phone: '', whatsapp: '', email: '', address: '', city: '', working_hours: '', map_embed_url: '', about: '',
+  legal_name: business.name, phone: '', whatsapp: '', email: '', address: '', city: '', working_hours: '', map_embed_url: '', about: '',
 }
 
 export const whatsappLink = (number, message) => {

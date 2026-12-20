@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import SiteLayout from './layouts/SiteLayout.jsx'
 import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
+import Services from './pages/Services.jsx'
 import Service from './pages/Service.jsx'
 import About from './pages/About.jsx'
 import Gallery from './pages/Gallery.jsx'
@@ -28,6 +29,7 @@ export default function App() {
         <Route element={<SiteLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/services" element={<Services />} />
           <Route path="/wholesale" element={<Service kind="wholesale" />} />
           <Route path="/retail" element={<Service kind="retail" />} />
           <Route path="/about" element={<About />} />

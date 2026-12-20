@@ -1,31 +1,165 @@
 import { useEffect, useState } from 'react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, Building2, Fence, Factory, MessageCircle, Ruler, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, BadgeCheck, Building2, ChevronDown, Factory, Fence, Handshake, Truck } from 'lucide-react'
+import chainLinkHero from '../assets/chain-link-hero.webp'
 import SectionHeading from '../components/SectionHeading.jsx'
-import { api } from '../services/api.js'
+import { aboutSummary, applications, business, featuredOffering, proofPoints, services, trustFactors } from '../data/business.js'
+import { useCompany } from '../hooks/useCompany.js'
+import { api, whatsappLink } from '../services/api.js'
 
-const trust = [['2011', 'Established'], ['15+', 'Years of experience'], ['Factory', 'Manufacturer & supplier'], ['Pan India', 'Wholesale & retail']]
-const steps = [['01', 'Understand', 'We learn about your site, application and quantity requirement.'], ['02', 'Recommend', 'Our team helps identify suitable products and available options.'], ['03', 'Supply', 'Order coordination for retail, wholesale and trade requirements.']]
-const faqs = [['Which fencing products do you supply?', 'Our catalogue is managed by the company team. Browse current listings or contact us with your requirement.'], ['Do you sell wholesale and retail?', 'Yes. Separate enquiry journeys are available for bulk, dealer and individual requirements.'], ['Can I request product sizes and pricing?', 'Yes. Submit an enquiry with the product and quantity you need. The company team can share current specifications and pricing.']]
+const serviceIcons = [Fence, Factory, Building2, Ruler]
 
 export default function Home() {
   const [products, setProducts] = useState([])
-  useEffect(() => { api('/api/products').then((items) => setProducts(items.slice(0, 3))).catch(() => {}) }, [])
-  return <>
-    <section className="hero-home"><img className="hero-photo" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2200&q=85" alt="Open agricultural fields and green farmland" fetchPriority="high" /><div className="hero-shade" /><div className="hero-content wrap"><span className="eyebrow eyebrow-light"><span /> QUALITY FENCING · ESTABLISHED 2011</span><h1>Strong fencing.<br />Secure boundaries.<br /><em>Trusted since 2011.</em></h1><p>Your trusted manufacturer of quality RCC concrete fencing poles and fencing wire products. Wholesale and retail solutions for agricultural, residential, commercial and industrial requirements across India.</p><div className="hero-actions"><Link className="button button-gold" to="/products">Explore our products <ArrowRight size={17} /></Link><Link className="button button-outline" to="/contact">Get a free quote <ArrowUpRight size={16} /></Link></div><span className="hero-note"><span className="note-line" /> Built around your boundary requirements</span></div><div className="hero-index"><span>01</span><i /> MADE TO LAST</div></section>
-    <section className="trust-strip" aria-label="Company highlights"><div className="wrap trust-grid">{trust.map(([value, label]) => <div className="trust-item" key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></section>
-    <section className="intro-section wrap section-pad"><div className="intro-image-wrap"><img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80" loading="lazy" alt="Rural landscape with open fields" /><div className="since-stamp"><strong>15</strong><span>YEARS<br />OF MAKING</span></div></div><div className="intro-copy"><span className="eyebrow">BUILT ON EXPERIENCE</span><h2>A dependable partner for every boundary.</h2><p>Established in 2011, we manufacture and supply fencing products for customers across India. Whether you are securing farmland, a home, a commercial property or an industrial site, our team helps you find the right next step.</p><p>Wholesale and retail enquiries are both welcome. Share your location and requirement, and our team can guide you on current products, sizes and availability.</p><Link className="text-action" to="/about">Get to know us <ArrowRight size={16} /></Link></div></section>
-    <section className="product-section section-pad"><div className="wrap"><SectionHeading eyebrow="OUR PRODUCTS" title="Made for the work a boundary does." copy="Explore current product listings or tell us what your project needs. Specifications and availability are confirmed by our team." /><div className="product-grid">{products.length ? products.map((product, index) => <article className="product-card" key={product.id}><div className={`product-visual product-visual-${index + 1}`}><Fence size={38} strokeWidth={1.2} /><span>{product.category?.name || 'FENCING PRODUCT'}</span></div><div className="product-card-copy"><h3>{product.name}</h3><p>{product.description || 'Contact our team for current specifications and availability.'}</p><Link to="/products">View details <ArrowUpRight size={15} /></Link></div></article>) : <div className="product-empty"><span className="empty-mark"><Fence /></span><div><h3>Product listings are being updated</h3><p>Our team can help you with current product options and availability.</p></div><Link className="button button-dark" to="/contact">Ask about products <ArrowRight size={16} /></Link></div>}</div><div className="center-link"><Link className="text-action" to="/products">View product catalogue <ArrowRight size={16} /></Link></div></div></section>
-      <section className="product-section section-pad"><div className="wrap"><SectionHeading eyebrow="OUR PRODUCTS" title="Made for the work a boundary does." copy="Explore current product listings or tell us what your project needs. Specifications and availability are confirmed by our team." /><div className="product-grid">{products.length ? products.map((product, index) => <article className="product-card" key={product.id}><div className={`product-visual product-visual-${index + 1}`}>{product.image_url ? <img src={product.image_url} alt={`${product.name} product`} loading="lazy" /> : <Fence size={38} strokeWidth={1.2} />}<span>{product.category?.name || 'FENCING PRODUCT'}</span></div><div className="product-card-copy"><h3>{product.name}</h3><p>{product.description || 'Contact our team for current specifications and availability.'}</p><Link to="/products">View details <ArrowUpRight size={15} /></Link></div></article>) : <div className="product-empty"><span className="empty-mark"><Fence /></span><div><h3>Product listings are being updated</h3><p>Our team can help you with current product options and availability.</p></div><Link className="button button-dark" to="/contact">Ask about products <ArrowRight size={16} /></Link></div>}</div><div className="center-link"><Link className="text-action" to="/products">View product catalogue <ArrowRight size={16} /></Link></div></div></section>
-    <section className="why-section"><div className="wrap why-layout"><div className="why-lead"><span className="eyebrow eyebrow-light">WHY WORK WITH US</span><h2>Fencing decisions deserve a straight answer.</h2><p>We keep the conversation practical: your application, your location, and the product details that matter before you order.</p><Link className="button button-outline" to="/contact">Talk to our team <ArrowUpRight size={16} /></Link></div><div className="why-list"><article><BadgeCheck /><div><h3>Manufacturing experience</h3><p>In business since 2011, with fencing products at the centre of what we do.</p></div></article><article><Handshake /><div><h3>Wholesale and retail</h3><p>One point of contact for individual needs, dealer enquiries and larger requirements.</p></div></article><article><Truck /><div><h3>Requirement-led service</h3><p>Product recommendations and availability are discussed against your actual project needs.</p></div></article><article><Building2 /><div><h3>For varied applications</h3><p>Agricultural, residential, commercial and industrial fencing enquiries are welcome.</p></div></article></div></div></section>
-    <section className="trade-section wrap section-pad"><div className="trade-card trade-wholesale"><span className="trade-number">01 / TRADE</span><Factory size={27} /><h2>Buying for a business or project?</h2><p>Share your product, location and approximate volume. Dealer, distributor and contractor enquiries are welcome.</p><Link className="button button-dark" to="/wholesale">Wholesale enquiries <ArrowRight size={16} /></Link></div><div className="trade-card trade-retail"><span className="trade-number">02 / INDIVIDUAL</span><Fence size={27} /><h2>Looking for a smaller quantity?</h2><p>Tell us what you need and where it is going. We will help you check current product options.</p><Link className="button button-dark" to="/retail">Retail enquiries <ArrowRight size={16} /></Link></div></section>
-    <section className="process-section section-pad"><div className="wrap"><SectionHeading eyebrow="A CLEARER WAY TO GET STARTED" title="From first question to supply." /><div className="process-grid">{steps.map(([number, title, copy]) => <article key={number}><span>{number}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></div></section>
-      <section className="process-section section-pad"><div className="wrap"><SectionHeading eyebrow="A CLEARER WAY TO GET STARTED" title="From first question to supply." /><div className="process-grid">{steps.map(([number, title, copy]) => <article key={number}><span>{number}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></div></section>
-      <section className="manufacturing-section"><div className="wrap manufacturing-inner"><div><span className="eyebrow">MANUFACTURING PROCESS</span><h2>Ask us about how your product is made.</h2><p>Production methods and quality checks can vary by product. Our team can provide the current, product-specific details for your requirement.</p></div><Link className="text-action" to="/contact">Ask a product question <ArrowRight size={16} /></Link></div></section>
-      <section className="project-band"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80" loading="lazy" alt="Wide agricultural landscape" /><div className="project-band-shade" /><div className="wrap project-band-content"><span className="eyebrow eyebrow-light">COMPLETED PROJECTS</span><h2>Every site has its own story.</h2><p>Verified company project photographs are not yet available. The gallery currently uses illustrative landscapes, clearly labelled as such.</p><Link className="button button-gold" to="/projects">Explore the gallery <ArrowRight size={16} /></Link></div></section>
-      <section className="testimonial-section"><div className="wrap testimonial-inner"><span className="eyebrow">CUSTOMER TESTIMONIALS</span><h2>Customer stories, in their own words.</h2><p>Testimonials will be published here once approved by the customers and company.</p><Link className="text-action" to="/contact">Talk with our team <ArrowRight size={16} /></Link></div></section>
-    <section className="project-band"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=80" loading="lazy" alt="Wide agricultural landscape" /><div className="project-band-shade" /><div className="wrap project-band-content"><span className="eyebrow eyebrow-light">PROJECT GALLERY</span><h2>Every site has its own story.</h2><p>Explore illustrative fencing and landscape imagery. Company project photographs can be added through the admin dashboard.</p><Link className="button button-gold" to="/projects">Explore the gallery <ArrowRight size={16} /></Link></div></section>
-    <section className="faq-section wrap section-pad"><SectionHeading eyebrow="GOOD TO KNOW" title="A few common questions." /><div className="faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={18} /></summary><p>{answer}</p></details>)}</div></section>
-    <section className="home-contact"><div className="wrap home-contact-inner"><div><span className="eyebrow eyebrow-light">LET'S TALK ABOUT YOUR PROJECT</span><h2>Tell us what you need to keep in.</h2><p>Send your requirement, product interest and location. The team will follow up with current details.</p></div><Link className="button button-gold" to="/contact">Start an enquiry <ArrowRight size={16} /></Link></div></section>
-  </>
+  const [gallery, setGallery] = useState([])
+  const [catalogueError, setCatalogueError] = useState('')
+  const [galleryError, setGalleryError] = useState('')
+  const company = useCompany()
+  const whatsApp = whatsappLink(company.whatsapp, `Hello, I would like to enquire about ${business.focus}.`)
+
+  useEffect(() => {
+    let active = true
+    api('/api/products')
+      .then((items) => { if (active) setProducts(items) })
+      .catch(() => { if (active) setCatalogueError('The live product catalogue is temporarily unavailable. Contact us for current product details.') })
+    api('/api/gallery')
+      .then((items) => { if (active) setGallery(items.slice(0, 3)) })
+      .catch(() => { if (active) setGalleryError('Verified company photographs are temporarily unavailable.') })
+    return () => { active = false }
+  }, [])
+
+  const enquiryAction = whatsApp
+    ? <a className="button button-primary" href={whatsApp} target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp Enquiry <ArrowUpRight size={16} /></a>
+    : <Link className="button button-primary" to="/contact">Get a Free Quote <ArrowRight size={16} /></Link>
+
+  return (
+    <>
+      <section className="hero-home">
+        <img className="hero-photo" src={chainLinkHero} alt="" fetchPriority="high" />
+        <div className="hero-shade" />
+        <div className="wrap hero-content">
+          <span className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> FENCING SPECIALISTS · ESTABLISHED {business.foundedYear}</span>
+          <h1>{business.name}</h1>
+          <p className="hero-focus">{business.focus}</p>
+          <p className="hero-tagline">{business.tagline}</p>
+          <p className="hero-copy">{business.experience}. Fencing enquiries for residential, agricultural, commercial and industrial applications.</p>
+          <div className="hero-actions">
+            {enquiryAction}
+            <Link className="button button-outline" to="/services">Explore Fencing <ArrowRight size={16} /></Link>
+          </div>
+          <div className="hero-image-note">Illustrative chain-link fencing photograph</div>
+        </div>
+        <div className="hero-side-label"><span>01</span><i /> BUILT STRONG. BUILT TO LAST.</div>
+      </section>
+
+      <section className="proof-strip" aria-label="Company highlights">
+        <div className="wrap proof-grid">{proofPoints.map(({ value, detail }) => <div key={value}><strong>{value}</strong><span>{detail}</span></div>)}</div>
+      </section>
+
+      <section className="feature-section section-pad">
+        <div className="wrap feature-layout">
+          <div className="feature-copy">
+            <span className="eyebrow">OUR PRIMARY OFFERING</span>
+            <h2>{featuredOffering.title}, made central.</h2>
+            <p>{featuredOffering.description}</p>
+            <Link className="text-action" to="/products">Ask about chain link options <ArrowRight size={17} /></Link>
+          </div>
+          <div className="mesh-panel" aria-label="Decorative chain-link mesh pattern">
+            <div className="mesh-lines" aria-hidden="true" />
+            <div className="mesh-caption"><Fence size={21} /><span>CHAIN LINK FENCING<br /><small>APPLICATION-LED ENQUIRIES</small></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="why-section section-pad">
+        <div className="wrap">
+          <SectionHeading eyebrow="WHY WEAL WIRE NETTING" title="Straight answers for boundary projects." copy="We keep the conversation focused on your site, the intended use and confirmed product information." light />
+          <div className="why-list">
+            {trustFactors.map(({ title, description }, index) => {
+              const Icon = [BadgeCheck, Fence, Building2, ShieldCheck][index]
+              return <article key={title}><Icon size={25} aria-hidden="true" /><div><h3>{title}</h3><p>{description}</p></div></article>
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="product-section section-pad">
+        <div className="wrap">
+          <SectionHeading eyebrow="FENCING PRODUCTS" title="Start with the fencing you need." copy="The catalogue shows products and specifications entered by the company. Ask us to confirm current availability before ordering." />
+          <div className="product-grid">
+            <article className="product-card product-card-featured">
+              <div className="product-card-top"><span className="product-index">01</span><Fence size={30} aria-hidden="true" /><span className="product-kicker">PRIMARY SOLUTION</span></div>
+              <div className="product-card-copy"><h3>{featuredOffering.title}</h3><p>{featuredOffering.description}</p><Link to="/products">Enquire about chain link <ArrowUpRight size={15} /></Link></div>
+            </article>
+            {products.slice(0, 2).map((product, index) => (
+              <article className="product-card" key={product.id}>
+                <div className={`product-card-top product-card-top-${index + 2}`}>
+                  <span className="product-index">{String(index + 2).padStart(2, '0')}</span>
+                  {product.image_url ? <img src={product.image_url} alt={product.name} loading="lazy" /> : <Fence size={30} aria-hidden="true" />}
+                  <span className="product-kicker">{product.category?.name || 'COMPANY LISTING'}</span>
+                </div>
+                <div className="product-card-copy"><h3>{product.name}</h3><p>{product.description || 'Contact us for current specifications and availability.'}</p><Link to={`/contact?product=${product.id}`}>Ask about this product <ArrowUpRight size={15} /></Link></div>
+              </article>
+            ))}
+          </div>
+          {catalogueError && <p className="inline-notice" role="status">{catalogueError}</p>}
+          <div className="center-link"><Link className="button button-secondary" to="/products">View Product Catalogue <ArrowRight size={16} /></Link></div>
+        </div>
+      </section>
+
+      <section className="services-section section-pad">
+        <div className="wrap">
+          <div className="section-heading section-heading-row">
+            <div><span className="eyebrow">FENCING SERVICES</span><h2>One focus. Different site needs.</h2></div>
+            <Link className="text-action" to="/services">All services <ArrowRight size={16} /></Link>
+          </div>
+          <div className="home-service-grid">
+            {services.slice(0, 4).map(({ title, description }, index) => {
+              const Icon = serviceIcons[index]
+              return <article key={title}><Icon size={23} aria-hidden="true" /><span className="service-card-number">{String(index + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{description}</p></article>
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="application-section">
+        <div className="wrap application-layout">
+          <div className="section-heading">
+            <span className="eyebrow eyebrow-light">FENCING APPLICATIONS</span>
+            <h2>What are you securing?</h2>
+            <p>Let us know the site type and location so we can talk through your requirements.</p>
+          </div>
+          <ul className="application-list">{applications.map((application) => <li key={application}><Fence size={17} aria-hidden="true" />{application}</li>)}</ul>
+        </div>
+      </section>
+
+      <section className="about-home section-pad">
+        <div className="wrap about-home-inner">
+          <div className="about-home-mark" role="img" aria-label={business.experience}><span>{business.experienceYears}</span><i>YEARS OF EXPERIENCE</i><small>ESTABLISHED {business.foundedYear}</small></div>
+          <div><span className="eyebrow">ABOUT {business.name}</span><h2>Fencing experience since {business.foundedYear}.</h2><p>{aboutSummary}</p><Link className="text-action" to="/about">More about WEAL <ArrowRight size={16} /></Link></div>
+        </div>
+      </section>
+
+      <section className="gallery-section section-pad">
+        <div className="wrap">
+          <div className="section-heading section-heading-row">
+            <div><span className="eyebrow">PROJECT GALLERY</span><h2>Company photographs, not placeholders.</h2><p>Only photographs uploaded and verified by the company are shown here.</p></div>
+            {gallery.length > 0 && <Link className="text-action" to="/projects">View gallery <ArrowRight size={16} /></Link>}
+          </div>
+          {gallery.length > 0 ? (
+            <div className="gallery-grid home-gallery-grid">{gallery.map((item) => <figure key={item.id}><img src={item.image_url} alt={item.alt_text || item.title} loading="lazy" /><figcaption>{item.title}<small>Company image</small></figcaption></figure>)}</div>
+          ) : (
+            <div className="gallery-empty"><Fence size={26} aria-hidden="true" /><div><strong>{galleryError ? 'Gallery temporarily unavailable' : 'Verified project photographs are not added yet'}</strong><p>{galleryError || 'Contact us for product information. Company project images can be published after they are supplied and confirmed.'}</p></div><Link className="text-action" to="/contact">Make an enquiry <ArrowRight size={16} /></Link></div>
+          )}
+        </div>
+      </section>
+
+      <section className="home-contact">
+        <div className="wrap home-contact-inner">
+          <div><span className="eyebrow eyebrow-light">WEAL WIRE NETTING</span><h2>Let’s talk fencing.</h2><p>{business.tagline} Tell us about your site and the chain link fencing you need.</p></div>
+          {enquiryAction}
+        </div>
+      </section>
+    </>
+  )
 }

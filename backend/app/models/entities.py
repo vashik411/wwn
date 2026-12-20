@@ -54,7 +54,7 @@ class Company(Base):
     __tablename__ = "company"
 
     id: Mapped[int] = mapped_column(primary_key=True, default=1)
-    legal_name: Mapped[str] = mapped_column(String(160), default="Your Company Name")
+    legal_name: Mapped[str] = mapped_column(String(160), default="WEAL WIRE NETTING")
     phone: Mapped[str] = mapped_column(String(32), default="")
     whatsapp: Mapped[str] = mapped_column(String(32), default="")
     email: Mapped[str] = mapped_column(String(254), default="")

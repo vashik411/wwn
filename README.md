@@ -1,7 +1,7 @@
 # React + Vite
 # Fencing Manufacturer Website
 
-Responsive React/Vite website and FastAPI service for an Indian fencing manufacturer established in 2011. The company profile, catalogue, verified product specifications, enquiries and gallery are managed through the authenticated admin workspace. Business details and specifications are intentionally blank until supplied by the company.
+Responsive React/Vite website and FastAPI service for WEAL WIRE NETTING, a fencing manufacturer established in 2011. Chain Link Fencing Solutions are the primary business focus. Company contact details, current product listings and verified specifications remain configurable through the authenticated admin workspace.
 
 ## Project layout
 
@@ -60,7 +60,9 @@ Run `python -m pip audit` (install `pip-audit` as a development tool) and `npm a
 
 ## SEO, assets and analytics
 
-Page titles, descriptions, canonical URLs and LocalBusiness structured data are generated from configured company details. Product details are managed in the catalogue. Replace the `your-domain.example` host in `public/robots.txt` and `public/sitemap.xml` with the production canonical domain before launch. The bundled Unsplash URLs are illustrative landscape photographs, not company project evidence; replace them with licensed, optimized WebP photographs owned or approved by the company. Product photos should be uploaded through the admin and have accurate alt text.
+Page titles, descriptions, canonical URLs and Organization structured data use the centralized business profile and configured company contact details. Product details are managed in the catalogue. `public/robots.txt` and `public/sitemap.xml` use the current Vercel production URL; update both if a custom domain becomes canonical. Product and project photos uploaded through the admin should be company-approved and have accurate alt text.
+
+The hero uses an illustrative chain-link photograph by [Jarrod Erbe via Unsplash](https://unsplash.com/photos/blue-and-white-net-during-daytime-uSc3Vex9Xwg); it is not a WEAL product or installation photograph. The project gallery only displays images supplied and verified by the company. The official user-supplied logo is kept at `public/assets/weal_logo.webp` as a lossless conversion, with `public/favicon.ico` made by fitting the full image inside a navy square without cropping or distortion.
 
 Google Analytics is not enabled by default. If analytics is added, configure a property ID, obtain any legally required consent, publish a privacy notice and avoid collecting enquiry data in analytics events.
 

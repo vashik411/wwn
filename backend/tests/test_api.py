@@ -42,7 +42,7 @@ def test_public_catalogue_company_and_security_headers(client):
     assert client.get("/api/health").json() == {"status": "ok"}
     assert client.get("/api/products").json() == []
     assert client.get("/api/gallery").json() == []
-    assert client.get("/api/company").json()["legal_name"] == "Your Company Name"
+    assert client.get("/api/company").json()["legal_name"] == "WEAL WIRE NETTING"
     assert client.get("/api/products").headers["x-content-type-options"] == "nosniff"
     assert client.get("/api/admin/products").status_code == 401
 
