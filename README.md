@@ -34,6 +34,10 @@ Deploy the static frontend and API behind HTTPS on the same site where possible.
 
 Set `VITE_API_BASE_URL` at frontend build time only when the API is hosted on another trusted origin. In that case explicitly review cookie SameSite/CORS behavior and CSRF protections. Never commit `.env` files, signing keys, password hashes, user data or database backups.
 
+### Vercel frontend
+
+The root `vercel.json` deploys the Vite SPA from the repository root (`npm run build`, output directory `dist`) and routes client-side pages to `index.html`. This deploys only the frontend; Vercel does not run `backend/app` as part of this static deployment. Deploy the FastAPI backend separately with PostgreSQL and persistent upload storage, then set `VITE_API_BASE_URL` to that API's origin in Vercel's build environment. Set the API's `CORS_ORIGINS` to the exact production and preview frontend origins that should be allowed.
+
 ## Product and enquiry management
 
 After signing in at `/admin`, add categories and products with only company-confirmed descriptions, material, sizes and specifications. Image uploads accept JPEG, PNG and WebP, enforce size and pixel limits, verify image contents and re-encode to WebP. Contact details and a Google Maps embed URL are editable under Company. Enquiries are stored in the API database and can be filtered by their status through the dashboard. Product/category/gallery write actions and enquiry status changes are audited.
