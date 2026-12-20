@@ -1,0 +1,11 @@
+import { useSearchParams } from 'react-router-dom'
+import { Clock3, Mail, MapPin, Phone } from 'lucide-react'
+import PageHero from '../components/PageHero.jsx'
+import EnquiryForm from '../components/EnquiryForm.jsx'
+import { useCompany } from '../hooks/useCompany.js'
+
+export default function Contact() {
+  const company = useCompany()
+  const [params] = useSearchParams()
+  return <><PageHero eyebrow="CONTACT" title="Let’s talk about your fencing requirement." copy="Send us a few details and the company team can follow up with current product information." /><section className="contact-section wrap section-pad"><div className="contact-info"><span className="eyebrow">GET IN TOUCH</span><h2>A real conversation starts here.</h2><p>Choose the contact details configured by the company, or use the enquiry form and we will get back to you.</p><div className="contact-detail-list"><div><Phone /><span><strong>Phone</strong>{company.phone ? <a href={`tel:${company.phone}`}>{company.phone}</a> : <small>To be configured by the company</small>}</span></div><div><Mail /><span><strong>Email</strong>{company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : <small>To be configured by the company</small>}</span></div><div><MapPin /><span><strong>Address</strong>{company.address || company.city ? <small>{[company.address, company.city].filter(Boolean).join(', ')}</small> : <small>To be configured by the company</small>}</span></div><div><Clock3 /><span><strong>Business hours</strong><small>{company.working_hours || 'To be configured by the company'}</small></span></div></div>{company.map_embed_url && <div className="map-frame"><iframe src={company.map_embed_url} title="Company location map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>}</div><div className="form-panel"><div className="form-panel-head"><span className="eyebrow">ENQUIRY FORM</span><h2>How can we help?</h2><p>Your details are used only to respond to this enquiry.</p></div><EnquiryForm kind="contact" initialProductId={params.get('product')} /></div></section></>
+}
