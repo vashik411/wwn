@@ -18,47 +18,11 @@ export const proofPoints = [
   { value: 'Contract Work', detail: 'Discuss the site and scope with us' },
 ]
 
-export const aboutSummary = `${business.name} is a fencing manufacturer and supplier with a primary focus on chain link fencing solutions. Product details, availability and contact information are confirmed directly with the company.`
-
-export const featuredOffering = {
-  title: 'Chain Link Fencing',
-  description: 'Our primary fencing focus. Ask us about available mesh options, specifications and suitability for your site.',
-}
-
 export const trustFactors = [
   { title: 'Established experience', description: 'A fencing manufacturer established in 2011.' },
   { title: 'Chain link focus', description: 'Chain link fencing solutions are the primary business offering.' },
   { title: 'Flexible enquiries', description: 'Retail, wholesale, dealer and contract enquiries are welcome.' },
   { title: 'Clear specifications', description: 'Product details are confirmed for the specific item and requirement.' },
-]
-
-export const services = [
-  { title: 'Chain Link Fencing', description: 'Our primary fencing solution. Share your site and requirements to discuss available options.' },
-  { title: 'Industrial Fencing', description: 'Fencing enquiries for industrial facilities and operational sites.' },
-  { title: 'Residential Fencing', description: 'Boundary fencing enquiries for homes and residential properties.' },
-  { title: 'Agricultural & Farm Fencing', description: 'Fencing enquiries for farms, fields and agricultural land.' },
-  { title: 'Commercial Fencing', description: 'Fencing enquiries for commercial properties and premises.' },
-  { title: 'Custom Fencing Solutions', description: 'Describe your boundary, site conditions and requirements for a tailored discussion.' },
-  { title: 'Wholesale Wire Netting Supply', description: 'Wholesale and trade enquiries for wire netting and fencing requirements.' },
-  { title: 'Installation & Contract Work', description: 'Contact the team to discuss fencing installation and contract requirements.' },
-]
-
-export const applications = [
-  'Residential properties',
-  'Agricultural land and farms',
-  'Industrial facilities',
-  'Commercial properties',
-  'Construction sites',
-  'Open plots and boundaries',
-]
-
-export const specificationChecks = [
-  { title: 'Security requirements', description: 'Describe the site and intended use so product suitability can be discussed.' },
-  { title: 'Durability', description: 'Confirm product-specific materials, use conditions and care information.' },
-  { title: 'Material and finish', description: 'Ask for the actual material and finish details of the selected product.' },
-  { title: 'Weather exposure', description: 'Check product suitability and maintenance for the conditions at your site.' },
-  { title: 'Installation scope', description: 'Confirm whether installation or contract work is part of your enquiry.' },
-  { title: 'Custom dimensions', description: 'Share measurements and site constraints for a feasibility discussion.' },
 ]
 
 export const pageSeo = {
@@ -67,12 +31,12 @@ export const pageSeo = {
     description: 'WEAL WIRE NETTING provides chain link fencing solutions. Strong Fencing. Stronger Trust. Established in 2011.',
   },
   '/products': {
-    title: 'Chain Link Fencing Products | WEAL WIRE NETTING',
-    description: 'Explore current fencing product listings from WEAL WIRE NETTING. Contact us for verified specifications and availability.',
+    title: 'Fencing Products | WEAL WIRE NETTING',
+    description: 'Explore chain link wire netting, barbed wire, stay wire, binding wire and fencing stone from WEAL WIRE NETTING.',
   },
   '/services': {
     title: 'Fencing Services | WEAL WIRE NETTING',
-    description: 'Chain link, industrial, residential, agricultural and commercial fencing enquiries, plus wholesale supply and contract work.',
+    description: 'Explore fencing material supply and complete contract fencing installation services from WEAL WIRE NETTING.',
   },
   '/wholesale': {
     title: 'Wholesale Fencing Enquiries | WEAL WIRE NETTING',
@@ -84,7 +48,7 @@ export const pageSeo = {
   },
   '/about': {
     title: 'About WEAL WIRE NETTING | Established 2011',
-    description: 'Learn about WEAL WIRE NETTING and its focus on chain link fencing solutions.',
+    description: 'Learn about WEAL WIRE NETTING, established in 2011, its chain-link fencing, customer trust and material standards.',
   },
   '/projects': {
     title: 'Fencing Gallery | WEAL WIRE NETTING',

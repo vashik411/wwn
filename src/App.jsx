@@ -5,7 +5,6 @@ import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
 import Services from './pages/Services.jsx'
 import Service from './pages/Service.jsx'
-import About from './pages/About.jsx'
 import Gallery from './pages/Gallery.jsx'
 import Contact from './pages/Contact.jsx'
 import Admin from './pages/Admin.jsx'
@@ -13,9 +12,28 @@ import Seo from './components/Seo.jsx'
 import Analytics from './components/Analytics.jsx'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  useEffect(() => {
+    if (!hash) return
+    const targetId = decodeURIComponent(hash.slice(1))
+    window.requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      })
+    })
+  }, [hash, pathname])
   return null
+}
+
+function AboutRedirect() {
+  const { search, hash } = useLocation()
+  const isEnquiryLink = Boolean(search) || hash === '#contact'
+  const destination = isEnquiryLink
+    ? { pathname: '/contact', search, hash: hash === '#contact' ? hash : '' }
+    : { pathname: '/', hash: '#about' }
+  return <Navigate to={destination} replace />
 }
 
 export default function App() {
@@ -32,9 +50,9 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/wholesale" element={<Service kind="wholesale" />} />
           <Route path="/retail" element={<Service kind="retail" />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Gallery />} />
+          <Route path="/about" element={<AboutRedirect />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/projects" element={<Gallery />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

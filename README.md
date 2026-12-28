@@ -64,6 +64,12 @@ Page titles, descriptions, canonical URLs and Organization structured data use t
 
 The hero uses an illustrative chain-link photograph by [Jarrod Erbe via Unsplash](https://unsplash.com/photos/blue-and-white-net-during-daytime-uSc3Vex9Xwg); it is not a WEAL product or installation photograph. The project gallery only displays images supplied and verified by the company. The official user-supplied logo is kept at `public/assets/weal_logo.webp` as a lossless conversion, with `public/favicon.ico` made by fitting the full image inside a navy square without cropping or distortion.
 
+### Product image attributions
+
+- Barbed Wire: “Barbed wire coils” by len.metson ([source](https://www.flickr.com/photos/162765932@N05/33580800428)), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+- Stay Wire: “Steel wire coils in box wagons” by darrenhood799 ([source](https://www.flickr.com/photos/200413339@N04/55540089338)), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Binding Wire: “Steel wire coils and wrapped pallets at construction supply yard” by nenadstojkovicart ([source](https://www.flickr.com/photos/202846129@N03/54552184912)), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+
 Google Analytics is not enabled by default. If analytics is added, configure a property ID, obtain any legally required consent, publish a privacy notice and avoid collecting enquiry data in analytics events.
 
 ## Security and release checklist

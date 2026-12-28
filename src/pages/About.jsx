@@ -1,52 +1,143 @@
-import { ArrowRight, BadgeCheck, Factory, Fence, Handshake } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import PageHero from '../components/PageHero.jsx'
-import { aboutSummary, business } from '../data/business.js'
-import { useCompany } from '../hooks/useCompany.js'
+import { useEffect, useRef, useState } from 'react'
+import { BadgeCheck, CalendarDays, Cable, Factory, Handshake, MessageCircle, UsersRound } from 'lucide-react'
+import { business } from '../data/business.js'
+
+const highlights = [
+  { kind: 'stat', value: 15, suffix: '+', finalValue: '15+', label: 'Years of Experience', icon: CalendarDays },
+  { kind: 'stat', value: 5000, suffix: '+', finalValue: '5,000+', label: 'Happy Customers', icon: UsersRound },
+  { kind: 'brand', value: 'Micon Wires', label: 'RAW MATERIAL BRAND', icon: Cable },
+  { kind: 'brand', value: 'Tata', label: 'RAW MATERIAL BRAND', icon: Factory },
+  { kind: 'gsm', value: '100%', label: 'QUALITY SPECIFICATION', icon: BadgeCheck },
+]
+
+const philosophy = [
+  {
+    title: 'Quality First',
+    description: 'We believe product quality is the foundation of every successful fencing project. We never compromise on the quality of our products.',
+    icon: BadgeCheck,
+  },
+  {
+    title: 'Customer Trust',
+    description: 'Our long-standing customer relationships and repeat business reflect the trust customers place in our products and service.',
+    icon: Handshake,
+  },
+  {
+    title: 'Growth Through Recommendations',
+    description: 'Our growth has been driven by customer satisfaction and word-of-mouth recommendations rather than extensive advertising.',
+    icon: MessageCircle,
+  },
+]
+
+function AboutHighlights({ progress }) {
+  return (
+    <section className="about-highlights" data-about-reveal aria-labelledby="about-highlights-title">
+      <h2 className="about-visually-hidden" id="about-highlights-title">Company highlights</h2>
+      {highlights.map(({ kind, value, suffix, finalValue, label, icon: Icon }) => (
+        <article className={`about-highlight-card${kind === 'gsm' ? ' about-highlight-card-dark' : ''}`} data-about-reveal key={`${kind}-${label}-${value}`}>
+          <span className="about-highlight-icon"><Icon size={24} strokeWidth={1.8} aria-hidden="true" /></span>
+          <span className="about-highlight-divider" aria-hidden="true" />
+          <div className="about-highlight-content">
+            <span className="about-highlight-label">{label}</span>
+            <strong className="about-highlight-value" aria-hidden={kind === 'stat'}>
+              {kind === 'stat'
+                ? `${Math.floor(value * progress).toLocaleString('en-US')}${suffix}`
+                : kind === 'gsm'
+                  ? <>{value} <span>GSM</span></>
+                  : value}
+            </strong>
+            {kind === 'stat' && <span className="about-visually-hidden">{finalValue}</span>}
+          </div>
+        </article>
+      ))}
+    </section>
+  )
+}
 
 export default function About() {
-  const company = useCompany()
+  const pageRef = useRef(null)
+  const canAnimate = typeof window !== 'undefined'
+    && 'IntersectionObserver' in window
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [statsProgress, setStatsProgress] = useState(canAnimate ? 0 : 1)
+
+  useEffect(() => {
+    const page = pageRef.current
+    if (!page) return undefined
+
+    const revealItems = [...page.querySelectorAll('[data-about-reveal]')]
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealItems.forEach((item) => item.classList.add('is-visible'))
+      return undefined
+    }
+
+    page.classList.add('about-motion-ready')
+    let animationFrame
+    let statsStarted = false
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+
+        entry.target.classList.add('is-visible')
+        observer.unobserve(entry.target)
+
+        if (entry.target.classList.contains('about-highlights') && !statsStarted) {
+          statsStarted = true
+          const startedAt = performance.now()
+          const animate = (now) => {
+            const progress = Math.min((now - startedAt) / 1000, 1)
+            setStatsProgress(progress)
+            if (progress < 1) animationFrame = requestAnimationFrame(animate)
+          }
+          animationFrame = requestAnimationFrame(animate)
+        }
+      })
+    }, { threshold: 0.15, rootMargin: '0px 0px -32px 0px' })
+
+    revealItems.forEach((item) => observer.observe(item))
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(animationFrame)
+      page.classList.remove('about-motion-ready')
+    }
+  }, [])
+
   return (
-    <>
-      <PageHero
-        eyebrow={`ABOUT ${business.name}`}
-        title="A fencing business focused on chain link."
-        copy={`${business.experience}. WEAL WIRE NETTING was established in ${business.foundedYear} and focuses on chain link fencing solutions.`}
-      />
-      <section className="about-story wrap section-pad">
-        <div className="about-mesh" aria-hidden="true"><div className="mesh-lines" /><span>{business.foundedYear}<small>ESTABLISHED</small></span></div>
-        <div className="about-copy">
-          <span className="eyebrow">OUR BUSINESS</span>
-          <h2>{business.tagline}</h2>
-          <p>{aboutSummary}</p>
-          {company.about && <p>{company.about}</p>}
-          <p>Product range, materials, finishes, specifications and availability can vary. Contact the team to confirm the details for your specific requirement.</p>
-          <div className="about-points">
-            <span><BadgeCheck size={17} /> Established in {business.foundedYear}</span>
-            <span><Fence size={17} /> Chain link fencing focus</span>
-            <span><Handshake size={17} /> Retail, wholesale and contract enquiries</span>
+    <div className="about-page" ref={pageRef}>
+      <section className="about-intro-section" id="about">
+        <div className="wrap about-two-column-layout">
+          <div className="about-left-column">
+            <div className="about-intro-copy" data-about-reveal>
+              <span className="eyebrow">ABOUT {business.name}</span>
+              <h1>Built on <span>Quality</span>. Grown Through <span>Trust</span>.</h1>
+              <p>WEAL WIRE NETTING has been a trusted manufacturer of chain-link fencing wire since 2011.</p>
+              <p>With over 5,000 happy customers, we have built our reputation through quality products, customer satisfaction, and long-lasting trust.</p>
+              <p>Our greatest achievement is the loyalty of our customers. Once customers experience our product quality and service, they continue to choose us and rarely look elsewhere.</p>
+              <p>Since 2011, we have grown successfully without relying on advertisements or extensive publicity. Our quality, customer trust, and word-of-mouth recommendations have been the foundation of our growth.</p>
+              <p>We never compromise on quality.</p>
+            </div>
+
+            <section className="about-philosophy-section" aria-labelledby="about-philosophy-title">
+              <div className="about-section-heading" data-about-reveal>
+                <span className="eyebrow">OUR PHILOSOPHY</span>
+                <h2 id="about-philosophy-title">What Makes WEAL Different?</h2>
+              </div>
+              <div className="about-philosophy-grid">
+                {philosophy.map(({ title, description, icon: Icon }) => (
+                  <article className="about-feature-card" data-about-reveal key={title}>
+                    <span className="about-feature-icon"><Icon size={23} strokeWidth={1.8} aria-hidden="true" /></span>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
           </div>
-          <Link className="button button-primary" to="/contact">Talk to our team <ArrowRight size={16} /></Link>
+
+          <AboutHighlights progress={statsProgress} />
         </div>
       </section>
-      <section className="values-section">
-        <div className="wrap">
-          <div className="section-heading">
-            <span className="eyebrow">HOW WE WORK</span>
-            <h2>Clear details before a fencing decision.</h2>
-            <p>Product-specific information is confirmed for the actual item and requirement—not assumed from a general claim.</p>
-          </div>
-          <div className="values-grid">
-            <article><Factory aria-hidden="true" /><span className="eyebrow">MANUFACTURING</span><h3>Established manufacturer</h3><p>Our business has focused on fencing manufacturing and supply since {business.foundedYear}.</p></article>
-            <article><Fence aria-hidden="true" /><span className="eyebrow">PRIMARY FOCUS</span><h3>Chain link fencing</h3><p>Chain link fencing solutions are the main offering highlighted across the website.</p></article>
-            <article><Handshake aria-hidden="true" /><span className="eyebrow">ENQUIRIES</span><h3>Trade to individual</h3><p>Retail, wholesale, dealer, contractor and installation enquiries are welcome.</p></article>
-          </div>
-        </div>
-      </section>
-      <section className="wrap about-cta">
-        <p>{business.secondaryTagline}</p>
-        <Link className="button button-secondary" to="/services">Explore fencing services <ArrowRight size={16} /></Link>
-      </section>
-    </>
+    </div>
   )
 }
