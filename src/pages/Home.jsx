@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import chainLinkHero from '../assets/chain-link-hero.webp'
 import About from './About.jsx'
@@ -6,29 +6,23 @@ import FencingServices from '../components/FencingServices.jsx'
 import ProductCatalogue from '../components/ProductCatalogue.jsx'
 import ProjectPortfolio from '../components/ProjectPortfolio.jsx'
 import { business, proofPoints } from '../data/business.js'
-import { useCompany } from '../hooks/useCompany.js'
-import { whatsappLink } from '../services/api.js'
 
 export default function Home() {
-  const company = useCompany()
-  const whatsApp = whatsappLink(company.whatsapp, `Hello, I would like to enquire about ${business.focus}.`)
-
   return (
     <>
       <section className="hero-home" id="home">
         <img className="hero-photo" src={chainLinkHero} alt="" fetchPriority="high" />
         <div className="hero-shade" />
         <div className="wrap hero-content">
-          <span className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> FENCING SPECIALISTS · ESTABLISHED {business.foundedYear}</span>
+          <span className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> FENCING MANUFACTURER · ESTABLISHED 2011</span>
           <h1>{business.name}</h1>
-          <p className="hero-focus">Premium {business.focus}</p>
-          <p className="hero-tagline">{business.tagline}</p>
-          <p className="hero-copy">Providing durable and reliable fencing solutions for properties.</p>
-          <p className="hero-experience">{business.experience}</p>
+          <p className="hero-focus">Quality Fencing Materials & Complete Fencing Solutions</p>
+          <p className="hero-tagline">Strong Fencing. Lasting Protection.</p>
+          <p className="hero-copy">Providing reliable fencing materials and installation solutions for properties.</p>
+          <p className="hero-experience">15+ Years of Industry Experience</p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/contact">Get a Free Quote <ArrowRight size={16} /></Link>
-            <Link className="button button-outline" to="/services">Explore Fencing <ArrowRight size={16} /></Link>
-            {whatsApp && <a className="hero-whatsapp" href={whatsApp} target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp Enquiry <ArrowUpRight size={16} /></a>}
+            <Link className="button button-outline" to="/#products">Explore Our Products <ArrowRight size={16} /></Link>
           </div>
         </div>
       </section>

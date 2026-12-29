@@ -1,9 +1,3 @@
-export const serviceEnquiryTypes = [
-  'Material Purchase',
-  'Complete Fencing Installation',
-  'Both Material Supply and Installation',
-]
-
 export const serviceWorkflowSteps = [
   {
     title: 'GATHER REQUIREMENTS',
@@ -51,7 +45,6 @@ export const serviceOfferings = [
     description: 'Looking for a complete fencing solution? Discuss your property requirements with us, including material supply, labour arrangement and fencing installation.',
     items: ['Requirement discussion', 'Site measurement', 'Material supply', 'Labour arrangement', 'Fencing installation'],
     action: 'Discuss Your Requirements',
-    enquiryType: 'Complete Fencing Installation',
     icon: 'installation',
   },
 ]

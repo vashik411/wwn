@@ -3,6 +3,13 @@ import { ArrowRight, ArrowUpRight, Check, MessageCircle, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { fencingProducts } from '../data/products.js'
 
+const estimatedMaterials = {
+  'Barbed Wire': '15 KG',
+  'Stay Wire': '4 KG',
+  'Binding Wire': '1.5 KG',
+  'Fencing Stone': '13 Posts',
+}
+
 function MeshSizeSelect({ product, value, onChange, context }) {
   const fieldId = `${context}-${product.id}-mesh-size`
 
@@ -44,7 +51,7 @@ export default function ProductCatalogue({ pageHeading = false }) {
 
   function requestQuote() {
     const product = fencingProducts.find((item) => item.id === selectedProductId)
-    const query = new URLSearchParams({ enquiryType: 'Material Purchase' })
+    const query = new URLSearchParams()
     if (product) {
       query.set('productName', product.name)
       if (product.meshSizes && selectedMeshSize) query.set('meshSize', selectedMeshSize)
@@ -90,13 +97,24 @@ export default function ProductCatalogue({ pageHeading = false }) {
                 <h3>{product.name}</h3>
                 {selectedProductId === product.id && <span className="catalogue-product-selected">Selected for quote</span>}
                 <p>{product.description}</p>
+                {estimatedMaterials[product.name] && (
+                  <div className="catalogue-material-estimate">
+                    <strong>{estimatedMaterials[product.name]}</strong>
+                    <span>Approx. per 100-ft Chain Link Roll</span>
+                  </div>
+                )}
                 {product.meshSizes && (
-                  <MeshSizeSelect
-                    product={product}
-                    value={selectedMeshSize}
-                    onChange={updateMeshSize}
-                    context="card"
-                  />
+                  <>
+                    <MeshSizeSelect
+                      product={product}
+                      value={selectedMeshSize}
+                      onChange={updateMeshSize}
+                      context="card"
+                    />
+                    <div className="chain-link-card-roll-details">
+                      <div><span>Standard Roll</span><strong>5 ft × 100 ft (Custom Heights Available) </strong></div>
+                    </div>
+                  </>
                 )}
                 <div className="catalogue-product-actions">
                   <button className="catalogue-details-link" type="button" onClick={() => setActiveProduct(product)}>
@@ -149,12 +167,38 @@ export default function ProductCatalogue({ pageHeading = false }) {
               <h2 id="product-details-title">{activeProduct.name}</h2>
               <p>{activeProduct.description}</p>
               {activeProduct.meshSizes ? (
-                <MeshSizeSelect
-                  product={activeProduct}
-                  value={selectedMeshSize}
-                  onChange={updateMeshSize}
-                  context="dialog"
-                />
+                <>
+                  <MeshSizeSelect
+                    product={activeProduct}
+                    value={selectedMeshSize}
+                    onChange={updateMeshSize}
+                    context="dialog"
+                  />
+                  <div className="chain-link-roll-details">
+                    <div className="chain-link-roll-size">
+                      <span className="chain-link-detail-label">Standard Roll Size</span>
+                      <div className="chain-link-roll-values">
+                        <div><strong>5 Feet</strong><span>Height</span></div>
+                        <div><strong>100 Feet</strong><span>Length</span></div>
+                      </div>
+                      <strong className="chain-link-custom-size">Custom Sizes Available</strong>
+                      <p>Height can be increased or decreased according to customer requirements.</p>
+                    </div>
+                    <div className="chain-link-materials">
+                      <h3>Estimated Materials Required Per Roll</h3>
+                      <table>
+                        <thead><tr><th>Material</th><th>Approximate Quantity</th></tr></thead>
+                        <tbody>
+                          <tr><td>Stay Wire</td><td>4 KG</td></tr>
+                          <tr><td>Barbed Wire</td><td>15 KG</td></tr>
+                          <tr><td>Binding Wire</td><td>1.5 KG</td></tr>
+                          <tr><td>Stone Posts</td><td>13 Posts</td></tr>
+                        </tbody>
+                      </table>
+                      <p>Quantities are approximate and may vary depending on fencing layout and site requirements.</p>
+                    </div>
+                  </div>
+                </>
               ) : (
                 <p className="product-details-availability"><Check size={16} aria-hidden="true" /> Ask us to confirm current sizes and specifications.</p>
               )}

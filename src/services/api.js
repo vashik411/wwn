@@ -26,7 +26,7 @@ export async function api(path, options = {}) {
 }
 
 export const companyPlaceholder = {
-  legal_name: business.name, phone: '', whatsapp: '', email: '', address: '', city: '', working_hours: '', map_embed_url: '', about: '',
+  legal_name: business.name, phone: '7708679501', whatsapp: '7708679501', email: 'wwnwealwirenetting@gmail.com', address: business.address, city: business.city, working_hours: '', map_embed_url: business.mapUrl, about: '',
 }
 
 export const whatsappLink = (number, message) => {

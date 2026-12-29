@@ -9,11 +9,14 @@ export const business = {
   experienceYears,
   experience: `${experienceYears} Years of Experience`,
   country: 'India',
+  address: 'Bajanai Kovil Street, Panaiyur, Edaikazhinadu, Panaiyur, Tamil Nadu 603302',
+  city: 'Panaiyur',
+  mapUrl: 'https://maps.app.goo.gl/ETD6Fb9tGYUtHwYw5?g_st=aw',
 }
 
 export const proofPoints = [
   { value: business.experience, detail: `Established in ${business.foundedYear}` },
-  { value: 'Chain Link', detail: 'Our primary fencing focus' },
+  { value: 'Manufacturer & Supplier', detail: 'Quality fencing materials manufacturer' },
   { value: 'Retail · Wholesale', detail: 'Individual and trade enquiries' },
   { value: 'Contract Work', detail: 'Discuss the site and scope with us' },
 ]

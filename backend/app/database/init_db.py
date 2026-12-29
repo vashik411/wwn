@@ -12,6 +12,19 @@ def initialize_database():
             db.add(Company(id=1))
         elif company.legal_name == "Your Company Name":
             company.legal_name = "WEAL WIRE NETTING"
+        company = db.get(Company, 1)
+        if not company.address:
+            company.address = "Bajanai Kovil Street, Panaiyur, Edaikazhinadu, Panaiyur, Tamil Nadu 603302"
+        if not company.city:
+            company.city = "Panaiyur"
+        if not company.map_embed_url:
+            company.map_embed_url = "https://maps.app.goo.gl/ETD6Fb9tGYUtHwYw5?g_st=aw"
+        if not company.phone:
+            company.phone = "7708679501"
+        if not company.whatsapp:
+            company.whatsapp = "7708679501"
+        if not company.email:
+            company.email = "wwnwealwirenetting@gmail.com"
         db.commit()
 
 

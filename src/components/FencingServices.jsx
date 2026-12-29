@@ -60,7 +60,7 @@ export default function FencingServices({ id, pageHeading = false }) {
             const Icon = offeringIcons[offering.icon]
             const action = offering.href
               ? <Link className="button button-primary service-offering-button" to={offering.href}>{offering.action} <ArrowRight size={16} aria-hidden="true" /></Link>
-              : <Link className="button button-primary service-offering-button" to={`/contact?enquiryType=${encodeURIComponent(offering.enquiryType)}`}>{offering.action} <ArrowRight size={16} aria-hidden="true" /></Link>
+              : <Link className="button button-primary service-offering-button" to="/contact">{offering.action} <ArrowRight size={16} aria-hidden="true" /></Link>
 
             return (
               <article className={`service-offering service-offering-${offering.id}`} key={offering.id}>

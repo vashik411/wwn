@@ -113,7 +113,7 @@ export default function About() {
               <h1>Built on <span>Quality</span>. Grown Through <span>Trust</span>.</h1>
               <p>WEAL WIRE NETTING has been a trusted manufacturer of chain-link fencing wire since 2011.</p>
               <p>With over 5,000 happy customers, we have built our reputation through quality products, customer satisfaction, and long-lasting trust.</p>
-              <p>Our greatest achievement is the loyalty of our customers. Once customers experience our product quality and service, they continue to choose us and rarely look elsewhere.</p>
+              <p>Our greatest achievement is the loyalty of our customers. Once customers experience our product quality and service, they continue to choose us.</p>
               <p>Since 2011, we have grown successfully without relying on advertisements or extensive publicity. Our quality, customer trust, and word-of-mouth recommendations have been the foundation of our growth.</p>
               <p>We never compromise on quality.</p>
             </div>

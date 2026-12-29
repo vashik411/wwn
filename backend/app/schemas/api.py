@@ -118,8 +118,8 @@ class CompanyUpdate(InputModel):
         if not value:
             return value
         parsed = urlparse(value)
-        if parsed.scheme != "https" or parsed.hostname not in {"www.google.com", "google.com", "maps.google.com"}:
-            raise ValueError("Map URL must be a Google Maps HTTPS embed URL")
+        if parsed.scheme != "https" or parsed.hostname not in {"www.google.com", "google.com", "maps.google.com", "maps.app.goo.gl"}:
+            raise ValueError("Map URL must be a valid Google Maps HTTPS URL")
         return value
 
 

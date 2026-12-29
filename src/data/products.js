@@ -1,5 +1,5 @@
 import barbedWireImage from '../assets/products/barbed-wire.png'
-import bindingWireImage from '../assets/products/binding-wire.png'
+import bindingWireImage from '../assets/products/binding-wire.jpeg'
 import chainLinkImage from '../assets/products/chain-link-mesh.png'
 import stayWireImage from '../assets/products/stay-wire.png'
 import fencingStoneImage from '../assets/products/fencing-stone.png'

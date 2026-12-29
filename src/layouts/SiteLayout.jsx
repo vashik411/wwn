@@ -14,7 +14,6 @@ export default function SiteLayout() {
   const [activeSection, setActiveSection] = useState('home')
   const { pathname } = useLocation()
   const company = useCompany()
-  const whatsApp = whatsappLink(company.whatsapp, `Hello, I would like to enquire about ${business.focus}.`)
   const footerWhatsApp = whatsappLink('7708679501', `Hello, I would like to enquire about ${business.focus}.`)
 
   useEffect(() => {
@@ -53,7 +52,7 @@ export default function SiteLayout() {
         const isActive = pathname === '/about' ? id === 'about' : pathname === '/' && activeSection === id
         return <Link key={id} to={`/#${id}`} className={isActive ? 'active' : undefined} aria-current={isActive ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</Link>
       })}</nav>
-      {whatsApp ? <a className="header-cta" href={whatsApp} target="_blank" rel="noreferrer"><MessageCircle size={16} /> WhatsApp Enquiry <ArrowUpRight size={15} /></a> : <Link className="header-cta" to="/contact">Get a Quote <ArrowUpRight size={15} /></Link>}
+      <Link className="header-cta" to="/contact">Get a Quote <ArrowUpRight size={15} /></Link>
     </header>
     <main><Outlet /></main>
     <footer className="site-footer"><div className="footer-main">
@@ -86,7 +85,7 @@ export default function SiteLayout() {
             <MapPin size={16} aria-hidden="true" />
             <div className="footer-contact-copy">
               <strong>Business location</strong>
-              <span>Panaiyur, ECR</span>
+              <a href={business.mapUrl} target="_blank" rel="noopener noreferrer">{company.address || business.address}</a>
             </div>
           </div>
         </div>

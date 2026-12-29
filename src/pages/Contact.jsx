@@ -1,8 +1,10 @@
 import { useSearchParams } from 'react-router-dom'
-import { Mail, MessageCircle, Phone } from 'lucide-react'
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import BrandLogo from '../components/BrandLogo.jsx'
 import PageHero from '../components/PageHero.jsx'
 import EnquiryForm from '../components/EnquiryForm.jsx'
+import { business } from '../data/business.js'
+import { useCompany } from '../hooks/useCompany.js'
 
 export default function Contact() {
   return (
@@ -19,9 +21,9 @@ export default function Contact() {
 
 export function ContactSection() {
   const [params] = useSearchParams()
+  const company = useCompany()
   const productName = params.get('productName') || ''
   const meshSize = params.get('meshSize') || ''
-  const enquiryType = params.get('enquiryType') || ''
   return (
     <section id="contact" className="contact-section wrap section-pad">
       <div className="contact-info">
@@ -51,6 +53,13 @@ export function ContactSection() {
               <a href="mailto:wwnwealwirenetting@gmail.com">wwnwealwirenetting@gmail.com</a>
             </span>
           </div>
+          <div>
+            <MapPin aria-hidden="true" />
+            <span>
+              <strong>Business location</strong>
+              <a href={company.map_embed_url || business.mapUrl} target="_blank" rel="noopener noreferrer">{company.address || business.address}</a>
+            </span>
+          </div>
         </div>
       </div>
 
@@ -61,12 +70,11 @@ export function ContactSection() {
           <p>Your details are used only to respond to this enquiry.</p>
         </div>
         <EnquiryForm
-          key={JSON.stringify([params.get('product'), productName, meshSize, enquiryType])}
+          key={JSON.stringify([params.get('product'), productName, meshSize])}
           kind="contact"
           initialProductId={params.get('product')}
           initialProductName={productName}
           initialMeshSize={meshSize}
-          initialEnquiryType={enquiryType}
         />
       </div>
     </section>
